@@ -1,0 +1,26 @@
+<p>
+    <a href="{% url 'proj_first:index' %}">Learning Log</a> -
+    <a href="{% url 'proj_first:topics' %}">Tematy</a> 
+    
+    {% if user.is_authenticated %}
+        {# Wyświetlamy tylko powitanie i używamy formularza na dole do wylogowania #}
+        Witaj, {{ user.username }}.
+    {% else %}
+        {# Logowanie i Rejestracja dla niezalogowanych #}
+        - <a href="{% url 'accounts:register' %}">Rejestruj</a>
+        - <a href="{% url 'accounts:login' %}">Zaloguj</a>
+    {% endif %}
+</p>
+
+{% block content %}{% endblock content %}
+
+{# ---------------------------------------------------------------- #}
+{# BEZPIECZNY FORMULARZ WYLOGOWANIA (PREFEROWANY SPOSÓB W DJANGO) #}
+{# ---------------------------------------------------------------- #}
+{% if user.is_authenticated %}
+    <hr />
+    <form action="{% url 'accounts:logout' %}" method='post'>
+        {% csrf_token %}
+        <button name='submit'>Wyloguj {{ user.username }}</button>
+    </form>
+{% endif %}
