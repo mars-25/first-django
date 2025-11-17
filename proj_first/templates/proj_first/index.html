@@ -1,5 +1,20 @@
 {% extends "proj_first/base.html" %}
 
-{% block content %}
-<p>Learning log pomaga w monitorowaniu postępów w nauce.</p>
-{% endblock content %}
+{% block page_header %}
+  <div class="p-3 mb-4 bh-light border rounded-3">
+    <div class="container-fluid py-4">
+        <h1 class="display-3">Monitoruj postępy w nauce</h1>
+
+        <p class="lead">Załóż konto, aby rozpocząć korzystanie z aplikacji
+            Learning Log oraz wyswietlić listę poznawanych tematów. Gdy 
+            nauczysz się czegoś nowego na dany temat, utwórz wpis 
+            podsumowujący to, czego się nauczyłeś.
+        </p>
+
+        <a class="btn btn-primary btn-lg mt-1" gref="{% url 'accounts:register' %}">
+            Zarejstruj konto &raquo;
+        </a>
+    </div>
+  </div>
+
+{% endblock page_header %}

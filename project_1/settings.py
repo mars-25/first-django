@@ -35,6 +35,9 @@ INSTALLED_APPS = [
     'proj_first',
     'accounts',
 
+    # Aplikacje innych firm.
+    'django_bootstrap5',
+
     # Domyślne aplikacje.
     'django.contrib.admin',
     'django.contrib.auth',

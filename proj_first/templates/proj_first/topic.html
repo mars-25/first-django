@@ -1,24 +1,29 @@
 {% extends "proj_first/base.html" %}
 
-{% block content %}
+{% block page_header %}
+  <h1>{{ topic }}</h1>
+{% endblock page_header %}
 
-  <p>Temat: {{ topic.text }}</p>
-  <p>Wpisy:</p>
+{% block content %}
   <p>
     <a href="{% url 'proj_first:new_entry' topic.id %}">Dodaj nowy wpis</a>
   </p>
-  <ul>
-    {% for entry in entries %}
-      <li>
-        <p>{{ entry.date_added|date:'d M Y H:i' }}</p>
-        <p>{{ entry.text|linebreaks}}</p>
-        <p>
-          <a href="{% url 'proj_first:edit_entry' entry.id %}">Edytuj wpis</a>
-        </p>
-      </li>
-    {% empty %}
-      <li>Nie ma jeszcze żadnego wpisu.</li>
-    {% endfor %}
-  </ul>
 
-  {% endblock content %}
+  {% for entry in entries %}
+    <div class="card mb-3">
+      <!-- Nagłówek karty razem ze znacznikiem czasu i łączem umożliwiającym 
+       edycję. -->
+       <h4 class="card-header">
+        {{ entry.date_added|date:'d M Y H:i' }}
+          <small><a href="{%url 'proj_first:edit_entry' entry.id %}">
+            Edytuj wpis 
+          </a></small>
+       </h4>
+       <!-- Treść karty razem z tekstem wpisu. -->
+        <div class="card-body">{{ entry.text|linebreaks }}</div>
+    </div>
+  {% empty %}
+    <p>Nie ma jeszcze żadnego wpisu dla tego tematu. </p>
+  {% endfor %}
+
+{% endblock content %}
